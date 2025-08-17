@@ -1,0 +1,148 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --Purple-50: hsl(260, 100%, 95%);
+    --Purple-300: hsl(264, 82%, 80%);
+    --Purple-500: hsl(263, 55%, 52%);
+    --White: hsl(0, 0%, 100%);
+    --Grey-100: hsl(214, 17%, 92%);
+    --Grey-200: hsl(0, 0%, 81%);
+    --Grey-400: hsl(224, 10%, 45%);
+    --Grey-500: hsl(217, 19%, 35%);
+    --Dark-blue: hsl(219, 29%, 14%);
+    --Black: hsl(0, 0%, 7%);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Karla:ital,wght@0,200..800;1,200..800&family=Kumbh+Sans:wght@100..900&display=swap');
+
+body {
+    font-size: 13px;
+    /*500 600 */
+    font-family: "Barlow Semi Condensed", sans-serif;
+    background-color: var(--Purple-50);
+}
+
+.container {
+    max-width: 850px;
+    margin: 70px auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(2,auto);
+    grid-template-areas: "one one two five" 
+    "three four four five";
+    grid-gap: 20px;
+}
+
+.item {
+    border-radius: 10px;
+    box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset, rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+}
+
+.item .info {
+    display: flex;
+    align-items: center;
+    margin: 30px 5px 20px 25px;
+}
+
+.info .logo {
+    border-radius: 50%;
+    width: 30px;
+    margin-right: 10px;
+    border: 2px solid var(--Purple-500);
+}
+
+.info .name {
+    color: var(--Grey-100);
+    font-weight: 600;
+}
+
+.info .state {
+    color: var(--Grey-200);
+    font-weight: 500;
+}
+
+.item .description {
+    padding: 0 25px 20px 25px;
+    font-weight: 600;
+    color: var(--Grey-100);
+    line-height: 1.3;
+}
+
+.item .quote {
+    padding: 0 25px 20px 25px;
+    font-weight: 500;
+    color: var(--Grey-200);
+}
+
+.item-1 {
+    grid-area: one;
+    background-color: var(--Purple-500);
+    background-image: url("images/bg-pattern-quotation.svg");
+    background-repeat: no-repeat;
+    background-position: left 260px top 0;
+}
+
+.item-2 {
+    grid-area: two;
+    background-color: var(--Grey-500);
+}
+
+.item-3 {
+    grid-area: three;
+    background-color: var(--White);
+}
+
+.item-4 {
+    grid-area: four;
+    background-color: var(--Dark-blue);
+}
+
+.item-5 {
+    grid-area: five;
+    background-color: var(--White);
+}
+
+.item-3 .name {
+    color: var(--Dark-blue);
+}
+
+.item-3 .state {
+    color: var(--Grey-500);
+}
+
+.item-3 .description {
+    color: var(--Dark-blue);
+}
+
+.item-3 .quote {
+    color: var(--Grey-500);
+}
+
+.item-5 .name {
+    color: var(--Dark-blue);
+}
+
+.item-5 .state {
+    color: var(--Grey-500);
+}
+
+.item-5 .description {
+    color: var(--Dark-blue);
+}
+
+.item-5 .quote {
+    color: var(--Grey-500);
+}
+
+@media (max-width:425px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5,1fr);
+        grid-template-areas: "one" "two" "three" "four" "five";
+        margin: 40px 30px;
+    }
+} 
